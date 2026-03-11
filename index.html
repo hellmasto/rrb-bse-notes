@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRB Technician Grade 1 – Basic Science & Engineering Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --surface2: #1a2332;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #00ff9f;
+    --accent4: #ffcc00;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: rgba(0,212,255,0.08);
+    --glow: 0 0 20px rgba(0,212,255,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Noto Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* === BACKGROUND GRID === */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size:48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
+  /* === HERO === */
+  .hero {
+    position:relative;
+    text-align:center;
+    padding:60px 20px 40px;
+    z-index:1;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(0,212,255,0.05) 0%, transparent 100%);
+  }
+  .hero-badge {
+    display:inline-block;
+    background:rgba(255,107,53,0.12);
+    border:1px solid rgba(255,107,53,0.4);
+    color:var(--accent2);
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    font-size:0.78rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    padding:4px 16px;
+    border-radius:2px;
+    margin-bottom:18px;
+  }
+  .hero h1 {
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;
+    font-size:clamp(1.8rem,4vw,3.2rem);
+    line-height:1.1;
+    letter-spacing:0.02em;
+    margin-bottom:10px;
+  }
+  .hero h1 span { color:var(--accent); }
+  .hero p {
+    color:var(--muted);
+    font-size:0.95rem;
+    max-width:600px;
+    margin:0 auto 28px;
+    line-height:1.6;
+  }
+  /* === STAT CHIPS === */
+  .stats {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .stat {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:10px 20px;
+    text-align:center;
+  }
+  .stat-val {
+    font-family:'Rajdhani',sans-serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:var(--accent);
+    display:block;
+  }
+  .stat-label { font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; }
+  /* === PRINT BUTTON === */
+  .btn {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:transparent;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    font-size:0.9rem;
+    letter-spacing:0.05em;
+    padding:10px 24px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:all 0.2s;
+    text-decoration:none;
+    margin:4px;
+  }
+  .btn:hover { background:rgba(0,212,255,0.1); box-shadow:var(--glow); }
+  /* === NAV === */
+  .nav-pills {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    padding:16px 20px;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+  }
+  .nav-pill {
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--muted);
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    font-size:0.8rem;
+    letter-spacing:0.05em;
+    padding:5px 14px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:all 0.2s;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .nav-pill:hover { border-color:var(--accent); color:var(--accent); }
+  /* === MAIN LAYOUT === */
+  .container {
+    max-width:1100px;
+    margin:0 auto;
+    padding:32px 20px;
+    position:relative;
+    z-index:1;
+  }
+  /* === SECTION CARD === */
+  .section {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    margin-bottom:24px;
+    overflow:hidden;
+    transition:box-shadow 0.2s;
+  }
+  .section:hover { box-shadow:var(--glow); }
+  .section-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 20px;
+    cursor:pointer;
+    user-select:none;
+    border-bottom:1px solid transparent;
+    transition:border-color 0.2s;
+  }
+  .section-header.open { border-color:var(--border); }
+  .section-title {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;
+    font-size:1.15rem;
+    letter-spacing:0.03em;
+  }
+  .section-num {
+    background:var(--accent);
+    color:var(--bg);
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;
+    font-weight:600;
+    width:26px;
+    height:26px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:3px;
+    flex-shrink:0;
+  }
+  .section-marks {
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    color:var(--accent2);
+    background:rgba(255,107,53,0.1);
+    border:1px solid rgba(255,107,53,0.3);
+    padding:3px 10px;
+    border-radius:3px;
+  }
+  .chevron {
+    font-size:1rem;
+    color:var(--muted);
+    transition:transform 0.25s;
+  }
+  .chevron.open { transform:rotate(180deg); }
+  .section-body {
+    display:none;
+    padding:20px;
+  }
+  .section-body.open { display:block; }
+  /* === SUBTOPIC === */
+  .subtopic {
+    margin-bottom:24px;
+  }
+  .subtopic:last-child { margin-bottom:0; }
+  .subtopic-title {
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--accent3);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+    padding-bottom:6px;
+    border-bottom:1px dashed rgba(0,255,159,0.2);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .subtopic-title::before { content:'▸'; color:var(--accent3); font-size:0.8rem; }
+  /* === FORMULA GRID === */
+  .formula-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:10px;
+  }
+  .formula-card {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:12px 14px;
+    transition:border-color 0.2s, transform 0.15s;
+  }
+  .formula-card:hover { border-color:var(--accent); transform:translateY(-1px); }
+  .formula-name {
+    font-size:0.72rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:6px;
+  }
+  .formula-expr {
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.95rem;
+    color:var(--accent4);
+    font-weight:600;
+    word-break:break-all;
+  }
+  .formula-note {
+    font-size:0.73rem;
+    color:var(--muted);
+    margin-top:5px;
+    line-height:1.4;
+  }
+  /* === BULLET LIST === */
+  .bullet-list {
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+  .bullet-list li {
+    font-size:0.88rem;
+    color:#b0bec5;
+    padding-left:16px;
+    position:relative;
+    line-height:1.5;
+  }
+  .bullet-list li::before {
+    content:'•';
+    position:absolute;
+    left:0;
+    color:var(--accent);
+  }
+  /* === TABLE === */
+  .data-table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.82rem;
+    margin-top:8px;
+  }
+  .data-table th {
+    background:rgba(0,212,255,0.08);
+    border:1px solid var(--border);
+    padding:8px 12px;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    letter-spacing:0.05em;
+    text-align:left;
+    color:var(--accent);
+  }
+  .data-table td {
+    border:1px solid var(--border);
+    padding:8px 12px;
+    color:#b0bec5;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+  }
+  .data-table tr:hover td { background:rgba(0,212,255,0.04); }
+  /* === IMPORTANT BOX === */
+  .important-box {
+    background:rgba(255,204,0,0.06);
+    border:1px solid rgba(255,204,0,0.25);
+    border-left:3px solid var(--accent4);
+    border-radius:4px;
+    padding:12px 16px;
+    margin-top:12px;
+    font-size:0.84rem;
+    color:#c8b97a;
+    line-height:1.6;
+  }
+  .important-box strong { color:var(--accent4); }
+  /* === QUICK CARD (two-col) === */
+  .quick-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  @media(max-width:600px){ .quick-grid { grid-template-columns:1fr; } }
+  /* === FORMULA QUICK-REVISION BAR === */
+  .qr-section {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:24px;
+    margin-bottom:24px;
+  }
+  .qr-title {
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;
+    font-size:1.1rem;
+    color:var(--accent);
+    margin-bottom:16px;
+    letter-spacing:0.05em;
+  }
+  .qr-group { margin-bottom:16px; }
+  .qr-group-title {
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.8rem;
+    color:var(--accent2);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:8px;
+  }
+  .qr-chips {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .qr-chip {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    padding:5px 12px;
+    border-radius:3px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:var(--accent4);
+    transition:all 0.15s;
+    cursor:default;
+  }
+  .qr-chip:hover { border-color:var(--accent4); background:rgba(255,204,0,0.06); }
+  /* === EXPAND ALL === */
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; padding:20px; }
+  /* === PRINT === */
+  @media print {
+    body { background:#fff; color:#000; }
+    .nav-pills, .btn, .toolbar { display:none; }
+    .section-body { display:block !important; }
+    .section { border:1px solid #ccc; }
+    .formula-expr { color:#333; }
+    .formula-card { background:#f5f5f5; border:1px solid #ddd; }
+  }
+  /* === SCROLL ANIMATION === */
+  .section { animation:fadeUp 0.4s ease both; }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .section:nth-child(2)  { animation-delay:0.06s; }
+  .section:nth-child(3)  { animation-delay:0.12s; }
+  .section:nth-child(4)  { animation-delay:0.18s; }
+  .section:nth-child(5)  { animation-delay:0.24s; }
+  .section:nth-child(6)  { animation-delay:0.30s; }
+  .section:nth-child(7)  { animation-delay:0.36s; }
+  .tag { display:inline-block; background:var(--tag-bg); border:1px solid rgba(0,212,255,0.2); color:var(--accent); font-size:0.7rem; padding:2px 8px; border-radius:2px; font-family:'JetBrains Mono',monospace; margin-right:6px; margin-top:4px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚆 RRB Technician Grade 1 Signal · CEN 02/2025</div>
+  <h1>Basic Science &<br><span>Engineering Notes</span></h1>
+  <p>Complete quick-revision reference covering Physics, Electricity & Magnetism, Electronics, and Measurement Systems — all topics from the official syllabus.</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-val">35</span><span class="stat-label">Marks</span></div>
+    <div class="stat"><span class="stat-val">35%</span><span class="stat-label">Weightage</span></div>
+    <div class="stat"><span class="stat-val">100</span><span class="stat-label">Total Questions</span></div>
+    <div class="stat"><span class="stat-val">90</span><span class="stat-label">Minutes</span></div>
+  </div>
+  <button class="btn" onclick="window.print()">🖨 Print / Save PDF</button>
+  <button class="btn" onclick="expandAll()">📖 Expand All</button>
+  <button class="btn" onclick="collapseAll()">📕 Collapse All</button>
+</div>
+
+<!-- NAV PILLS -->
+<div class="nav-pills">
+  <a class="nav-pill" href="#physics">⚛ Physics</a>
+  <a class="nav-pill" href="#electricity">⚡ Electricity & Magnetism</a>
+  <a class="nav-pill" href="#electronics">🔌 Electronics</a>
+  <a class="nav-pill" href="#digital">💾 Digital</a>
+  <a class="nav-pill" href="#measurements">📡 Measurements</a>
+  <a class="nav-pill" href="#devices">🖥 Devices</a>
+  <a class="nav-pill" href="#quickrev">⚡ Quick Rev</a>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 1 — PHYSICS FUNDAMENTALS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="physics">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title">
+      <div class="section-num">1</div>
+      Physics Fundamentals
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="section-marks">★ HIGH WEIGHTAGE</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Units & Measurements -->
+    <div class="subtopic">
+      <div class="subtopic-title">Units & Measurements</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">SI Base Units (7)</div>
+          <div class="formula-expr">m, kg, s, A, K, mol, cd</div>
+          <div class="formula-note">Length, Mass, Time, Current, Temp, Substance, Luminous Intensity</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Error in Measurement</div>
+          <div class="formula-expr">% error = (ΔX/X) × 100</div>
+          <div class="formula-note">ΔX = absolute error</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Dimensions</div>
+          <div class="formula-expr">Force = [M¹L¹T⁻²]</div>
+          <div class="formula-note">Used to verify equations & unit conversions</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Pressure</div>
+          <div class="formula-expr">P = F/A</div>
+          <div class="formula-note">Unit: Pascal (Pa) = N/m²</div>
+        </div>
+      </div>
+      <div class="important-box"><strong>Remember:</strong> 1 kgf = 9.8 N · 1 bar = 10⁵ Pa · 1 atm = 101325 Pa</div>
+    </div>
+
+    <!-- Mass, Weight, Density -->
+    <div class="subtopic">
+      <div class="subtopic-title">Mass, Weight & Density</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Weight</div>
+          <div class="formula-expr">W = mg</div>
+          <div class="formula-note">g = 9.8 m/s² (standard), 9.81 m/s² (precise)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Density</div>
+          <div class="formula-expr">ρ = m/V</div>
+          <div class="formula-note">Unit: kg/m³ · Water: 1000 kg/m³</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Relative Density (RD)</div>
+          <div class="formula-expr">RD = ρ_substance / ρ_water</div>
+          <div class="formula-note">Dimensionless · Also called Specific Gravity</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Buoyancy (Archimedes)</div>
+          <div class="formula-expr">F_b = ρ_fluid × V × g</div>
+          <div class="formula-note">Object floats if ρ_obj < ρ_fluid</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work, Power, Energy -->
+    <div class="subtopic">
+      <div class="subtopic-title">Work, Power & Energy</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Work</div>
+          <div class="formula-expr">W = F·s·cosθ</div>
+          <div class="formula-note">Unit: Joule (J) · Scalar quantity</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Kinetic Energy</div>
+          <div class="formula-expr">KE = ½mv²</div>
+          <div class="formula-note">Always positive · depends on speed squared</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Potential Energy (Gravity)</div>
+          <div class="formula-expr">PE = mgh</div>
+          <div class="formula-note">Relative to reference level</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Power</div>
+          <div class="formula-expr">P = W/t = F·v</div>
+          <div class="formula-note">Unit: Watt (W) = J/s · 1 HP = 746 W</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Work-Energy Theorem</div>
+          <div class="formula-expr">W_net = ΔKE</div>
+          <div class="formula-note">Net work = change in kinetic energy</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Conservation of Energy</div>
+          <div class="formula-expr">KE + PE = constant</div>
+          <div class="formula-note">Total mechanical energy conserved (no friction)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Speed & Velocity -->
+    <div class="subtopic">
+      <div class="subtopic-title">Speed, Velocity & Motion</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Equations of Motion</div>
+          <div class="formula-expr">v = u + at</div>
+          <div class="formula-note">u=initial, v=final, a=acceleration, t=time</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Displacement</div>
+          <div class="formula-expr">s = ut + ½at²</div>
+          <div class="formula-note">Area under v-t graph</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Velocity-Displacement</div>
+          <div class="formula-expr">v² = u² + 2as</div>
+          <div class="formula-note">Time-independent equation</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Momentum</div>
+          <div class="formula-expr">p = mv · F = Δp/Δt</div>
+          <div class="formula-note">Unit: kg·m/s · Conserved in collisions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Heat & Temperature -->
+    <div class="subtopic">
+      <div class="subtopic-title">Heat & Temperature</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Heat Transfer</div>
+          <div class="formula-expr">Q = mcΔT</div>
+          <div class="formula-note">m=mass, c=specific heat, ΔT=temp change</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Latent Heat</div>
+          <div class="formula-expr">Q = mL</div>
+          <div class="formula-note">Phase change · L_ice=336kJ/kg · L_steam=2260kJ/kg</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Temperature Conversion</div>
+          <div class="formula-expr">K = °C + 273</div>
+          <div class="formula-note">F = (9/5)°C + 32 · Water boils: 373K / 212°F</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Thermal Expansion (Linear)</div>
+          <div class="formula-expr">ΔL = αL₀ΔT</div>
+          <div class="formula-note">α = coeff of linear expansion · Vol: ΔV = γV₀ΔT · γ = 3α</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Heat Conduction</div>
+          <div class="formula-expr">Q/t = kA(T₁-T₂)/L</div>
+          <div class="formula-note">k = thermal conductivity · Metals: high k</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Stefan-Boltzmann (Radiation)</div>
+          <div class="formula-expr">P = σAT⁴</div>
+          <div class="formula-note">σ = 5.67×10⁻⁸ W/m²K⁴ · Black body radiation</div>
+        </div>
+      </div>
+      <div class="important-box"><strong>Specific Heats:</strong> Water = 4200 J/kg·K · Iron = 460 · Copper = 385 · Aluminium = 900 J/kg·K</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 2 — ELECTRICITY & MAGNETISM -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="electricity">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><div class="section-num" style="background:var(--accent2)">2</div>Electricity & Magnetism</div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="section-marks">★ HIGHEST WEIGHTAGE</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Electric Charge & Field -->
+    <div class="subtopic">
+      <div class="subtopic-title">Electric Charge, Field & Intensity</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Coulomb's Law</div>
+          <div class="formula-expr">F = kq₁q₂/r²</div>
+          <div class="formula-note">k = 9×10⁹ N·m²/C² · ε₀ = 8.85×10⁻¹² F/m</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Electric Field Intensity</div>
+          <div class="formula-expr">E = F/q = kQ/r²</div>
+          <div class="formula-note">Unit: N/C or V/m · Direction: away from +ve charge</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Gauss's Law</div>
+          <div class="formula-expr">Φ_E = Q_enc / ε₀</div>
+          <div class="formula-note">Total flux through closed surface = enclosed charge / ε₀</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Electric Potential</div>
+          <div class="formula-expr">V = kQ/r</div>
+          <div class="formula-note">Unit: Volt (V) · Scalar · E = -dV/dr</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Potential Difference</div>
+          <div class="formula-expr">W = q × V</div>
+          <div class="formula-note">Work done in moving charge q through potential V</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Capacitance</div>
+          <div class="formula-expr">C = Q/V = ε₀A/d</div>
+          <div class="formula-note">Unit: Farad (F) · Energy = ½CV²</div>
+        </div>
+      </div>
+      <div class="important-box">
+        <strong>Capacitors:</strong> Series: 1/C = 1/C₁ + 1/C₂ + ... &nbsp;|&nbsp; Parallel: C = C₁ + C₂ + ...
+      </div>
+    </div>
+
+    <!-- Simple Circuits & Ohm's Law -->
+    <div class="subtopic">
+      <div class="subtopic-title">Simple Electric Circuits & Ohm's Law</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Ohm's Law</div>
+          <div class="formula-expr">V = IR</div>
+          <div class="formula-note">Valid only for ohmic conductors · R in Ohm (Ω)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Resistance</div>
+          <div class="formula-expr">R = ρL/A</div>
+          <div class="formula-note">ρ = resistivity · L = length · A = cross-section area</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Resistances in Series</div>
+          <div class="formula-expr">R_total = R₁ + R₂ + R₃</div>
+          <div class="formula-note">Same current · Voltage divides · R increases</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Resistances in Parallel</div>
+          <div class="formula-expr">1/R = 1/R₁ + 1/R₂ + ...</div>
+          <div class="formula-note">Same voltage · Current divides · R decreases</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Power in Circuit</div>
+          <div class="formula-expr">P = VI = I²R = V²/R</div>
+          <div class="formula-note">Unit: Watt · Energy = P×t (Joules)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Kirchhoff's Laws</div>
+          <div class="formula-expr">ΣI = 0 (KCL) · ΣV = 0 (KVL)</div>
+          <div class="formula-note">KCL: currents at junction · KVL: voltages in loop</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Wheatstone Bridge (Balanced)</div>
+          <div class="formula-expr">P/Q = R/S</div>
+          <div class="formula-note">No current through galvanometer when balanced</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Electrical Energy</div>
+          <div class="formula-expr">E = VIt = I²Rt</div>
+          <div class="formula-note">1 kWh = 3.6 × 10⁶ J (Unit of electricity)</div>
+        </div>
+      </div>
+      <div class="important-box">
+        <strong>Ohm's Law Limitations:</strong> Does NOT apply to diodes, electrolytes, gas tubes, and non-linear elements.
+        <br>Conductors: low resistance · Insulators: very high resistance (glass, rubber, plastic)
+      </div>
+    </div>
+
+    <!-- Magnetism -->
+    <div class="subtopic">
+      <div class="subtopic-title">Magnetic Field & Magnetic Induction</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Magnetic Force on Charge</div>
+          <div class="formula-expr">F = qvB sinθ</div>
+          <div class="formula-note">Lorentz force · θ = angle between v and B</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Ampere's Law</div>
+          <div class="formula-expr">∮B·dl = μ₀I_enc</div>
+          <div class="formula-note">μ₀ = 4π×10⁻⁷ H/m · Permeability of free space</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Field due to Straight Wire</div>
+          <div class="formula-expr">B = μ₀I / 2πr</div>
+          <div class="formula-note">r = perpendicular distance from wire</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Field of Solenoid</div>
+          <div class="formula-expr">B = μ₀nI</div>
+          <div class="formula-note">n = turns per unit length · Uniform inside</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Force on Current-Carrying Wire</div>
+          <div class="formula-expr">F = BIL sinθ</div>
+          <div class="formula-note">Basis of motors · Max force when θ = 90°</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Torque on Current Loop</div>
+          <div class="formula-expr">τ = NIAB sinθ</div>
+          <div class="formula-note">N=turns · I=current · A=area · B=field</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMI & Faraday -->
+    <div class="subtopic">
+      <div class="subtopic-title">Electromagnetic Induction & Faraday's Law</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Magnetic Flux</div>
+          <div class="formula-expr">Φ = B·A·cosθ</div>
+          <div class="formula-note">Unit: Weber (Wb) · θ = angle with normal to area</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Faraday's Law</div>
+          <div class="formula-expr">ε = -dΦ/dt = -NdΦ/dt</div>
+          <div class="formula-note">Induced EMF = -ve rate of change of flux</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Lenz's Law</div>
+          <div class="formula-expr">Induced current opposes cause</div>
+          <div class="formula-note">Justifies the negative sign in Faraday's law</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Motional EMF</div>
+          <div class="formula-expr">ε = Blv</div>
+          <div class="formula-note">B=field · l=length · v=velocity of conductor</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Self-Inductance</div>
+          <div class="formula-expr">ε = -L(dI/dt)</div>
+          <div class="formula-note">L = self-inductance in Henry (H)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Energy in Inductor</div>
+          <div class="formula-expr">U = ½LI²</div>
+          <div class="formula-note">Stored in magnetic field of inductor</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Transformer</div>
+          <div class="formula-expr">Vs/Vp = Ns/Np = Ip/Is</div>
+          <div class="formula-note">Step-up: Ns > Np · Step-down: Ns < Np</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">AC Impedance</div>
+          <div class="formula-expr">Z = √(R² + (XL-XC)²)</div>
+          <div class="formula-note">XL = ωL · XC = 1/ωC · ω = 2πf</div>
+        </div>
+      </div>
+      <div class="important-box">
+        <strong>Resonance (LC Circuit):</strong> f_res = 1/(2π√LC) · At resonance: XL = XC · Z = R (minimum)
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 3 — BASIC ELECTRONICS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="electronics">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><div class="section-num" style="background:var(--accent3);color:#000">3</div>Basic & Electronic Devices</div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="section-marks">★ HIGH WEIGHTAGE</span>
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Semiconductors -->
+    <div class="subtopic">
+      <div class="subtopic-title">Semiconductor Basics</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Band Gap Energy</div>
+          <div class="formula-expr">Si ≈ 1.1 eV · Ge ≈ 0.67 eV</div>
+          <div class="formula-note">Insulator: Eg > 3 eV · Conductor: Eg ≈ 0</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Intrinsic Semiconductor</div>
+          <div class="formula-expr">n_i = √(n_e × n_h)</div>
+          <div class="formula-note">Pure Si or Ge · n_e = n_h at equilibrium</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">N-type (Donor)</div>
+          <div class="formula-expr">Dopant: P, As, Sb (5 valence e⁻)</div>
+          <div class="formula-note">Majority carriers: electrons · Minority: holes</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">P-type (Acceptor)</div>
+          <div class="formula-expr">Dopant: B, Al, Ga (3 valence e⁻)</div>
+          <div class="formula-note">Majority carriers: holes · Minority: electrons</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Conductivity</div>
+          <div class="formula-expr">σ = ne(μe + μh)</div>
+          <div class="formula-note">μe > μh · Conductivity increases with temp (semiconductor)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Hall Effect</div>
+          <div class="formula-expr">R_H = 1/(ne)</div>
+          <div class="formula-note">Used to determine type (n or p) and carrier density</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- p-n Junction & Diodes -->
+    <div class="subtopic">
+      <div class="subtopic-title">p-n Junction & Diode Devices</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Diode Equation</div>
+          <div class="formula-expr">I = I₀(e^(qV/kT) - 1)</div>
+          <div class="formula-note">Forward bias: V > 0 · Reverse bias: V < 0 → I ≈ -I₀</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Zener Diode</div>
+          <div class="formula-expr">Voltage regulator in reverse breakdown</div>
+          <div class="formula-note">Maintains constant output voltage · Used in power supplies</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">LED</div>
+          <div class="formula-expr">E_photon = hf = E_g</div>
+          <div class="formula-note">GaAs (IR) · GaP (green) · GaN (blue)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Photodiode</div>
+          <div class="formula-expr">Reverse biased, light → current</div>
+          <div class="formula-note">Used in optical receivers, sensors</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Rectifier (Half-Wave)</div>
+          <div class="formula-expr">V_dc = V_m/π</div>
+          <div class="formula-note">Only one half of AC cycle used · Ripple high</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Rectifier (Full-Wave)</div>
+          <div class="formula-expr">V_dc = 2V_m/π</div>
+          <div class="formula-note">Both halves used · Bridge rectifier: 4 diodes</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BJT Transistors -->
+    <div class="subtopic">
+      <div class="subtopic-title">Transistors (BJT)</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Current Gain (β / hFE)</div>
+          <div class="formula-expr">β = I_C / I_B</div>
+          <div class="formula-note">Typically 20–500 · Common emitter config</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Alpha (α)</div>
+          <div class="formula-expr">α = I_C / I_E</div>
+          <div class="formula-note">α < 1 (typically 0.95–0.99) · Common base config</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Relation α & β</div>
+          <div class="formula-expr">β = α/(1-α)</div>
+          <div class="formula-note">α = β/(β+1)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">KCL for BJT</div>
+          <div class="formula-expr">I_E = I_C + I_B</div>
+          <div class="formula-note">Emitter current = Collector + Base currents</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Operating Regions</div>
+          <div class="formula-expr">Active · Saturation · Cutoff</div>
+          <div class="formula-note">Active: amplifier · Saturation/Cutoff: switch</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">FET / MOSFET</div>
+          <div class="formula-expr">Voltage-controlled device</div>
+          <div class="formula-note">High input impedance · Used in ICs & logic circuits</div>
+        </div>
+      </div>
+      <div class="important-box"><strong>NPN transistor:</strong> Emitter → N | Base → P | Collector → N · Arrow points outward on emitter<br><strong>PNP transistor:</strong> Arrow points inward on emitter</div>
+    </div>
+
+    <!-- Op-Amp & Amplifiers -->
+    <div class="subtopic">
+      <div class="subtopic-title">Op-Amp & Amplifiers</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Voltage Gain</div>
+          <div class="formula-expr">A_v = V_out / V_in</div>
+          <div class="formula-note">In dB: A_v(dB) = 20 log₁₀(A_v)</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Inverting Op-Amp</div>
+          <div class="formula-expr">A_v = -R_f / R_in</div>
+          <div class="formula-note">Output is 180° out of phase · Negative gain</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Non-Inverting Op-Amp</div>
+          <div class="formula-expr">A_v = 1 + R_f / R₁</div>
+          <div class="formula-note">Output in phase with input · Gain ≥ 1</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Summing Amplifier</div>
+          <div class="formula-expr">V_out = -(V₁/R₁ + V₂/R₂)×R_f</div>
+          <div class="formula-note">Analog adder circuit using op-amp</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Oscillator Frequency (LC)</div>
+          <div class="formula-expr">f = 1/(2π√LC)</div>
+          <div class="formula-note">Uses positive feedback · Self-sustained oscillations</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Wien Bridge Oscillator</div>
+          <div class="formula-expr">f = 1/(2πRC)</div>
+          <div class="formula-note">RC oscillator · Low distortion sine wave</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 4 — DIGITAL ELECTRONICS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="digital">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><div class="section-num" style="background:var(--accent4);color:#000">4</div>Digital Electronics</div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Logic Gates -->
+    <div class="subtopic">
+      <div class="subtopic-title">Logic Gates & Truth Tables</div>
+      <table class="data-table">
+        <tr><th>Gate</th><th>Symbol</th><th>Boolean</th><th>Output Rule</th></tr>
+        <tr><td>AND</td><td>·</td><td>Y = A·B</td><td>High only if ALL inputs are High</td></tr>
+        <tr><td>OR</td><td>+</td><td>Y = A+B</td><td>High if ANY input is High</td></tr>
+        <tr><td>NOT</td><td>¬</td><td>Y = Ā</td><td>Inverts input</td></tr>
+        <tr><td>NAND</td><td>↑</td><td>Y = (A·B)̄</td><td>Low only if ALL inputs are High</td></tr>
+        <tr><td>NOR</td><td>↓</td><td>Y = (A+B)̄</td><td>High only if ALL inputs are Low</td></tr>
+        <tr><td>XOR</td><td>⊕</td><td>Y = A⊕B</td><td>High if inputs are DIFFERENT</td></tr>
+        <tr><td>XNOR</td><td>⊙</td><td>Y = (A⊕B)̄</td><td>High if inputs are SAME</td></tr>
+      </table>
+      <div class="important-box">
+        <strong>Universal Gates:</strong> NAND and NOR are universal — any logic function can be built using only NAND gates or only NOR gates.
+      </div>
+    </div>
+
+    <!-- Boolean Algebra -->
+    <div class="subtopic">
+      <div class="subtopic-title">Boolean Algebra & De Morgan's Laws</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">De Morgan's First Law</div>
+          <div class="formula-expr">(A·B)̄ = Ā + B̄</div>
+          <div class="formula-note">NAND = NOT A OR NOT B</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">De Morgan's Second Law</div>
+          <div class="formula-expr">(A+B)̄ = Ā · B̄</div>
+          <div class="formula-note">NOR = NOT A AND NOT B</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Absorption Laws</div>
+          <div class="formula-expr">A + A·B = A · A(A+B) = A</div>
+          <div class="formula-note">Used to simplify Boolean expressions</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Idempotent Laws</div>
+          <div class="formula-expr">A + A = A · A·A = A</div>
+          <div class="formula-note">A + 0 = A · A·1 = A · A + 1 = 1 · A·0 = 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flip-Flops -->
+    <div class="subtopic">
+      <div class="subtopic-title">Flip-Flops & Sequential Circuits</div>
+      <table class="data-table">
+        <tr><th>Flip-Flop</th><th>Inputs</th><th>Characteristic</th><th>Use</th></tr>
+        <tr><td>SR</td><td>S, R</td><td>S=1,R=0→Set; S=0,R=1→Reset; S=R=1 invalid</td><td>Basic memory element</td></tr>
+        <tr><td>JK</td><td>J, K</td><td>J=K=1 → Toggle · No invalid state</td><td>Improved SR FF</td></tr>
+        <tr><td>D</td><td>D</td><td>Q follows D at clock edge</td><td>Data/Delay latch</td></tr>
+        <tr><td>T</td><td>T</td><td>T=1 → Toggle · T=0 → Hold</td><td>Counters, dividers</td></tr>
+      </table>
+    </div>
+
+    <!-- Adders & Number Systems -->
+    <div class="subtopic">
+      <div class="subtopic-title">Number Systems & Adders</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Number Systems</div>
+          <div class="formula-expr">Binary(2) · Octal(8) · Hex(16)</div>
+          <div class="formula-note">BCD, Gray code also important</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Half Adder</div>
+          <div class="formula-expr">Sum = A⊕B · Carry = A·B</div>
+          <div class="formula-note">Adds 2 bits, no carry-in</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Full Adder</div>
+          <div class="formula-expr">Sum = A⊕B⊕C_in</div>
+          <div class="formula-note">C_out = AB + BC_in + AC_in · Adds 3 bits</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">2's Complement</div>
+          <div class="formula-expr">Invert all bits + 1</div>
+          <div class="formula-note">Used for signed binary subtraction in digital systems</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">ADC (Analog to Digital)</div>
+          <div class="formula-expr">Resolution = V_ref / 2^n</div>
+          <div class="formula-note">n = number of bits · More bits = finer resolution</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">DAC (Digital to Analog)</div>
+          <div class="formula-expr">V_out = (D / 2^n) × V_ref</div>
+          <div class="formula-note">D = digital input value · Reconstructs analog signal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Microprocessor & Microcontroller -->
+    <div class="subtopic">
+      <div class="subtopic-title">Microprocessor & Microcontroller</div>
+      <div class="quick-grid">
+        <div>
+          <ul class="bullet-list">
+            <li>Microprocessor (μP): CPU only — needs external RAM, ROM, I/O</li>
+            <li>Microcontroller (μC): CPU + RAM + ROM + I/O on single chip</li>
+            <li>8085 μP: 8-bit data bus, 16-bit address bus, can address 64KB</li>
+            <li>Registers in 8085: A (Accumulator), B, C, D, E, H, L + SP, PC</li>
+            <li>Bus types: Data Bus (bidirectional) · Address Bus (unidirectional)</li>
+            <li>Control Bus: R/W̄, ALE, IO/M̄ signals</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="bullet-list">
+            <li>μC used in embedded systems: washing machines, signals, appliances</li>
+            <li>Popular: 8051, PIC, AVR, ARM (Cortex)</li>
+            <li>Clock speed determines processing rate (MHz/GHz)</li>
+            <li>RISC: few instructions, fast · CISC: many instructions</li>
+            <li>Interrupts: allows CPU to handle urgent events (hardware/software)</li>
+            <li>DMA: Direct Memory Access bypasses CPU for fast data transfer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 5 — ELECTRONIC MEASUREMENTS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="measurements">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><div class="section-num" style="background:#9b5de5">5</div>Electronic Measurements & Systems</div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- Measuring Systems -->
+    <div class="subtopic">
+      <div class="subtopic-title">Measuring Systems & Principles</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Ammeter</div>
+          <div class="formula-expr">Connected in SERIES</div>
+          <div class="formula-note">Very low resistance · Shunt resistor for range extension</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Voltmeter</div>
+          <div class="formula-expr">Connected in PARALLEL</div>
+          <div class="formula-note">Very high resistance · Multiplier resistor for range extension</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Wattmeter</div>
+          <div class="formula-expr">P = V·I·cosφ</div>
+          <div class="formula-note">Measures real (active) power · cosφ = power factor</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Accuracy</div>
+          <div class="formula-expr">% Accuracy = (1 - |Error|/True val) × 100</div>
+          <div class="formula-note">Systematic vs Random errors</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Sensitivity</div>
+          <div class="formula-expr">S = 1 / Full-scale deflection</div>
+          <div class="formula-note">High sensitivity = small measurable change</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Resolution</div>
+          <div class="formula-expr">Smallest measurable change</div>
+          <div class="formula-note">3½ digit display → max reading 1999</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Range Extension -->
+    <div class="subtopic">
+      <div class="subtopic-title">Range Extension Methods</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Shunt (Ammeter Extension)</div>
+          <div class="formula-expr">R_sh = I_g·R_g / (I - I_g)</div>
+          <div class="formula-note">R_sh = shunt · R_g = galvanometer resistance</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Multiplier (Voltmeter Extension)</div>
+          <div class="formula-expr">R_m = (V/I_g) - R_g</div>
+          <div class="formula-note">High-value series resistor limits current</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Current Transformer (CT)</div>
+          <div class="formula-expr">I₁/I₂ = N₂/N₁</div>
+          <div class="formula-note">Steps down current for metering · Always short secondary</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Potential Transformer (PT)</div>
+          <div class="formula-expr">V₁/V₂ = N₁/N₂</div>
+          <div class="formula-note">Steps down voltage for metering · Secondary open = safe</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CRO -->
+    <div class="subtopic">
+      <div class="subtopic-title">Cathode Ray Oscilloscope (CRO)</div>
+      <div class="quick-grid">
+        <div>
+          <ul class="bullet-list">
+            <li><strong>CRO</strong> displays voltage vs time waveforms on screen</li>
+            <li>Main parts: Electron gun, Deflection system, Fluorescent screen</li>
+            <li>Electron gun produces beam of electrons (thermionic emission)</li>
+            <li>X-plates: horizontal deflection (time base) · Y-plates: vertical (signal)</li>
+            <li>Time/div knob → measures period (T) → frequency f = 1/T</li>
+            <li>V/div knob → measures peak voltage of signal</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="bullet-list">
+            <li>Can measure: frequency, phase diff, amplitude, waveform shape</li>
+            <li>Lissajous figures: used to compare two frequencies</li>
+            <li>Bandwidth of CRO determines max frequency it can display</li>
+            <li>Digital Storage Oscilloscope (DSO) stores waveforms</li>
+            <li>Probe: 1x (no attenuation) · 10x (reduces signal by 10×)</li>
+            <li>Trigger: synchronises sweep with input signal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 6 — DISPLAY DEVICES & TRANSDUCERS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="devices">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><div class="section-num" style="background:#f72585">6</div>Display Devices & Transducers</div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span class="chevron">▾</span>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <!-- LCD & LED Panel -->
+    <div class="subtopic">
+      <div class="subtopic-title">LCD, LED Panels & Display Technologies</div>
+      <table class="data-table">
+        <tr><th>Technology</th><th>Principle</th><th>Advantage</th><th>Railway / Signal Use</th></tr>
+        <tr><td>LCD</td><td>Liquid crystals modulate light (no self-emission)</td><td>Low power, thin, sharp</td><td>Passenger info boards, station displays</td></tr>
+        <tr><td>LED Panel</td><td>Array of LEDs emit light directly</td><td>Bright, long life, fast response</td><td>Signal indicators, departure boards</td></tr>
+        <tr><td>OLED</td><td>Organic LEDs emit light per pixel</td><td>True blacks, flexible</td><td>Modern HMI panels</td></tr>
+        <tr><td>7-Segment</td><td>7 LED segments form digits 0–9</td><td>Simple, readable from distance</td><td>Clock displays, counters</td></tr>
+        <tr><td>Dot Matrix</td><td>Grid of LEDs/pixels form characters</td><td>Can show text + graphics</td><td>Scrolling train status boards</td></tr>
+      </table>
+      <div class="important-box">
+        <strong>LCD vs LED:</strong> LCD uses backlight (CCFL or LEDs); LED display = LEDs are the pixels themselves. LCD: lower power. LED: brighter, higher contrast.
+      </div>
+    </div>
+
+    <!-- Transducers -->
+    <div class="subtopic">
+      <div class="subtopic-title">Transducers</div>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <div class="formula-name">Definition</div>
+          <div class="formula-expr">Converts energy form A → form B</div>
+          <div class="formula-note">Input transducer: physical → electrical · Output: electrical → physical</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Thermocouple</div>
+          <div class="formula-expr">Temperature → Voltage (Seebeck effect)</div>
+          <div class="formula-note">V ∝ ΔT between junctions · Used in furnaces, engines</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Strain Gauge</div>
+          <div class="formula-expr">R = ρL/A → changes with strain</div>
+          <div class="formula-note">Mechanical stress → resistance change · Used in bridges, load cells</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">LVDT</div>
+          <div class="formula-expr">Linear displacement → AC voltage</div>
+          <div class="formula-note">Linear Variable Differential Transformer · very accurate</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Piezoelectric</div>
+          <div class="formula-expr">Pressure → Voltage</div>
+          <div class="formula-note">Quartz crystal · Used in microphones, pressure sensors, oscillators</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Photoresistor (LDR)</div>
+          <div class="formula-expr">Light ↑ → Resistance ↓</div>
+          <div class="formula-note">Light Dependent Resistor · CdS material · Used in automatic switches</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Thermistor</div>
+          <div class="formula-expr">NTC: Temp ↑ → R ↓</div>
+          <div class="formula-note">PTC: Temp ↑ → R ↑ · Used in temperature measurement & compensation</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula-name">Hall Effect Sensor</div>
+          <div class="formula-expr">Magnetic field → Voltage</div>
+          <div class="formula-note">Used in speed sensors, position sensing in railways</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- QUICK REVISION CARD -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="qr-section" id="quickrev">
+  <div class="qr-title">⚡ Quick Formula Revision Card</div>
+
+  <div class="qr-group">
+    <div class="qr-group-title">⚛ Physics</div>
+    <div class="qr-chips">
+      <div class="qr-chip">W = F·s·cosθ</div>
+      <div class="qr-chip">KE = ½mv²</div>
+      <div class="qr-chip">PE = mgh</div>
+      <div class="qr-chip">P = W/t = F·v</div>
+      <div class="qr-chip">v² = u² + 2as</div>
+      <div class="qr-chip">ρ = m/V</div>
+      <div class="qr-chip">Q = mcΔT</div>
+      <div class="qr-chip">ΔL = αL₀ΔT</div>
+    </div>
+  </div>
+
+  <div class="qr-group">
+    <div class="qr-group-title">⚡ Electricity & Circuits</div>
+    <div class="qr-chips">
+      <div class="qr-chip">V = IR</div>
+      <div class="qr-chip">P = VI = I²R = V²/R</div>
+      <div class="qr-chip">R = ρL/A</div>
+      <div class="qr-chip">F = kq₁q₂/r²</div>
+      <div class="qr-chip">C = Q/V = ε₀A/d</div>
+      <div class="qr-chip">P/Q = R/S (bridge)</div>
+      <div class="qr-chip">1 kWh = 3.6×10⁶ J</div>
+    </div>
+  </div>
+
+  <div class="qr-group">
+    <div class="qr-group-title">🔋 Magnetism & EMI</div>
+    <div class="qr-chips">
+      <div class="qr-chip">F = qvB sinθ</div>
+      <div class="qr-chip">B = μ₀I/2πr</div>
+      <div class="qr-chip">B = μ₀nI (solenoid)</div>
+      <div class="qr-chip">ε = -NdΦ/dt</div>
+      <div class="qr-chip">ε = Blv</div>
+      <div class="qr-chip">Vs/Vp = Ns/Np</div>
+      <div class="qr-chip">Z = √(R²+(XL-XC)²)</div>
+    </div>
+  </div>
+
+  <div class="qr-group">
+    <div class="qr-group-title">🔌 Electronics</div>
+    <div class="qr-chips">
+      <div class="qr-chip">β = I_C/I_B</div>
+      <div class="qr-chip">α = I_C/I_E</div>
+      <div class="qr-chip">I_E = I_C + I_B</div>
+      <div class="qr-chip">A_v = -Rf/Rin (inv)</div>
+      <div class="qr-chip">A_v = 1 + Rf/R₁</div>
+      <div class="qr-chip">f = 1/(2π√LC)</div>
+      <div class="qr-chip">σ = ne(μe+μh)</div>
+    </div>
+  </div>
+
+  <div class="qr-group">
+    <div class="qr-group-title">💾 Digital Logic</div>
+    <div class="qr-chips">
+      <div class="qr-chip">(A·B)̄ = Ā+B̄</div>
+      <div class="qr-chip">(A+B)̄ = Ā·B̄</div>
+      <div class="qr-chip">XOR: diff inputs → 1</div>
+      <div class="qr-chip">Sum = A⊕B</div>
+      <div class="qr-chip">Carry = A·B</div>
+      <div class="qr-chip">ADC res = Vref/2^n</div>
+    </div>
+  </div>
+
+  <div class="qr-group">
+    <div class="qr-group-title">📡 Measurements & Transducers</div>
+    <div class="qr-chips">
+      <div class="qr-chip">Ammeter: series</div>
+      <div class="qr-chip">Voltmeter: parallel</div>
+      <div class="qr-chip">P = VIcosφ</div>
+      <div class="qr-chip">Shunt: Rsh=IgRg/(I-Ig)</div>
+      <div class="qr-chip">Thermocouple → Seebeck</div>
+      <div class="qr-chip">NTC: T↑ → R↓</div>
+      <div class="qr-chip">f = 1/T (from CRO)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- IMPORTANT CONSTANTS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-title"><div class="section-num" style="background:#555">📌</div>Important Constants & Values (Memorise!)</div>
+    <span class="chevron">▾</span>
+  </div>
+  <div class="section-body">
+    <div class="formula-grid">
+      <div class="formula-card"><div class="formula-name">Speed of Light</div><div class="formula-expr">c = 3 × 10⁸ m/s</div></div>
+      <div class="formula-card"><div class="formula-name">Planck's Constant</div><div class="formula-expr">h = 6.626 × 10⁻³⁴ J·s</div></div>
+      <div class="formula-card"><div class="formula-name">Electron Charge</div><div class="formula-expr">e = 1.6 × 10⁻¹⁹ C</div></div>
+      <div class="formula-card"><div class="formula-name">Electron Mass</div><div class="formula-expr">m_e = 9.11 × 10⁻³¹ kg</div></div>
+      <div class="formula-card"><div class="formula-name">Coulomb's Constant</div><div class="formula-expr">k = 9 × 10⁹ N·m²/C²</div></div>
+      <div class="formula-card"><div class="formula-name">Permittivity (ε₀)</div><div class="formula-expr">8.85 × 10⁻¹² F/m</div></div>
+      <div class="formula-card"><div class="formula-name">Permeability (μ₀)</div><div class="formula-expr">4π × 10⁻⁷ H/m</div></div>
+      <div class="formula-card"><div class="formula-name">Boltzmann Constant</div><div class="formula-expr">k_B = 1.38 × 10⁻²³ J/K</div></div>
+      <div class="formula-card"><div class="formula-name">Avogadro Number</div><div class="formula-expr">N_A = 6.022 × 10²³ /mol</div></div>
+      <div class="formula-card"><div class="formula-name">g (gravity)</div><div class="formula-expr">9.8 m/s² (standard)</div></div>
+      <div class="formula-card"><div class="formula-name">1 eV in Joules</div><div class="formula-expr">1.6 × 10⁻¹⁹ J</div></div>
+      <div class="formula-card"><div class="formula-name">1 HP in Watts</div><div class="formula-expr">746 W</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:32px 20px;color:var(--muted);font-size:0.78rem;border-top:1px solid var(--border);margin-top:24px;">
+  <div style="font-family:'Rajdhani',sans-serif;font-size:1rem;color:var(--accent);font-weight:700;margin-bottom:8px;">RRB Technician Grade 1 Signal — Basic Science & Engineering</div>
+  Based on Official Syllabus (CEN 02/2025) · Basic Science & Engineering = 35 Marks · 1/3 Negative Marking<br>
+  Save this page: <strong>Ctrl+D</strong> (Windows) · <strong>Cmd+D</strong> (Mac)
+</div>
+
+</div><!-- /container -->
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const chevron = header.querySelector('.chevron');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    chevron.classList.toggle('open', !isOpen);
+    header.classList.toggle('open', !isOpen);
+  }
+
+  function expandAll() {
+    document.querySelectorAll('.section-body').forEach(b => b.classList.add('open'));
+    document.querySelectorAll('.chevron').forEach(c => c.classList.add('open'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.add('open'));
+  }
+
+  function collapseAll() {
+    document.querySelectorAll('.section-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.chevron').forEach(c => c.classList.remove('open'));
+    document.querySelectorAll('.section-header').forEach(h => h.classList.remove('open'));
+  }
+
+  // Auto-open first two sections on load
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.section').forEach((sec, i) => {
+      if(i < 2) {
+        const hdr = sec.querySelector('.section-header');
+        const body = sec.querySelector('.section-body');
+        const chev = sec.querySelector('.chevron');
+        if(hdr && body && chev) {
+          hdr.classList.add('open');
+          body.classList.add('open');
+          chev.classList.add('open');
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
